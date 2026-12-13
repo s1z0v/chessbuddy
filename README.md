@@ -6,13 +6,14 @@ ChessBuddy is a self-hosted chess sparring partner you can talk to. Start a prac
 
 ## A conversation in the middlegame
 
-In this position from Paul Morphy’s Opera Game, say **“Castle queenside.”** After Black replies **12...Rd8**, ask **“What if I give up my rook for the knight on d7?”** You can talk through the capture before deciding whether to play it.
+In this position from Paul Morphy’s Opera Game, White castles queenside and Black replies **12...Rd8**. You can ask Buddy about sacrificing the rook on d7 without playing the move. Live captions above the microphone button show who’s speaking and what they say.
 
-| 1. Play by voice | 2. Explore a capture | 3. Ask Buddy why it works |
+| 1. Say your move | 2. Hear Buddy’s reply | 3. Ask a follow-up |
 | :---: | :---: | :---: |
-| [![White to move after 11...Nbd7, with the Start voice chat button](docs/chessbuddy-mobile.png)](docs/chessbuddy-mobile.png) | [![The rook on d1 is selected and the knight on d7 is a legal capture](docs/chessbuddy-move.png)](docs/chessbuddy-move.png) | [![Three Stockfish lines, an explanation of the pin on d7 and voice commentary controls](docs/chessbuddy-voice.png)](docs/chessbuddy-voice.png) |
+| [![ChessBuddy listening with White to move after 11...Nbd7](docs/chessbuddy-mobile.png)](docs/chessbuddy-mobile.png) | [![Buddy explains 12...Rd8 while the board highlights the possible capture on d7](docs/chessbuddy-move.png)](docs/chessbuddy-move.png) | [![A spoken question below three Stockfish lines and an explanation of the pin on d7](docs/chessbuddy-voice.png)](docs/chessbuddy-voice.png) |
+| **You**<br>“Castle queenside.” | **Buddy**<br>“Rook to d8 to defend my knight.” | **You**<br>“Can Black take back with the queen?” |
 
-These screenshots use English labels and a sample conversation. Stockfish calculated the lines shown for the position after 12...Rd8.
+These screenshots use English labels and a sample conversation. Stockfish calculated the lines shown after 12...Rd8. You can adjust how much Buddy explains in [voice controls](docs/chessbuddy-controls.png).
 
 <details>
 <summary>See the board and conversation side by side on desktop</summary>
