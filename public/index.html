@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123c36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="/chess/manifest.webmanifest"><link rel="icon" href="/chess/icon.svg"><link rel="stylesheet" href="/chess/style.css"><title>ChessBuddy — твой ход</title></head>
+<body>
+  <header><a class="brand" href="/chess/"><span class="brand-mark">♞</span> ChessBuddy<span class="beta">lab</span></a><button id="settings" class="quiet" aria-label="Новая партия и настройки">Новая партия <span>↗</span></button></header>
+  <main id="locked" class="locked" hidden><span class="large-knight">♞</span><p class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО ДЛЯ ШАХМАТ</p><h1>Хорошая партия.<br>Хороший разговор.</h1><p>Войди по персональной одноразовой ссылке.<br>Это приложение запомнит вход на 30 дней.</p><form id="login-form"><div id="invite-entry"><label for="invite-link">Персональная ссылка</label><input id="invite-link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="Вставь ссылку из чата" required></div><button id="redeem" class="primary" type="submit">Войти на этом устройстве</button></form><p id="install-login-hint">Для входа из иконки на домашнем экране скопируй новую ссылку из чата и вставь её здесь. Открывать её сначала в Safari не нужно.</p><p id="login-message" role="status"></p></main>
+  <main id="app" hidden>
+    <section class="play-area">
+      <div class="intro"><p class="eyebrow">ИГРАЙ. ОБСУЖДАЙ. ЗАМЕЧАЙ.</p><h1 id="activity" aria-live="polite">Твой ход.</h1><p id="activity-detail">Можно думать вслух.</p></div>
+      <div class="player-line"><div class="identity"><span class="avatar buddy">♞</span><div><strong>Buddy</strong><small id="partner-level">Партнёр · около 1200</small></div></div><span id="turn" class="turn-chip">Готов к партии</span></div>
+      <div class="board-wrap"><div id="board" class="board" role="group" aria-label="Шахматная доска"></div></div>
+      <div class="player-line you"><div class="identity"><span class="avatar">С</span><div><strong>Ты</strong><small id="player-color">Белые фигуры</small></div></div><div class="board-actions"><button id="undo" class="icon-button" title="Вернуть ход" aria-label="Вернуть ход">↶</button><button id="flip" class="icon-button" title="Перевернуть доску" aria-label="Перевернуть доску">⇅</button><a id="pgn" class="icon-button" title="Скачать PGN" aria-label="Скачать PGN">↓</a></div></div>
+      <div class="move-strip" id="moves" aria-label="Ходы партии">Начни с хода на доске или голосом.</div>
+      <div class="source"><span class="source-dot"></span><p><strong id="source-name">Maia · человеческие ходы</strong><span id="source-detail">Локальная Maia выбирает ходы, похожие на человеческие.</span></p></div>
+      <button id="opponent" class="quiet retry" hidden>Ход партнёра →</button>
+    </section>
+    <aside class="conversation">
+      <div class="coach-heading"><div><p class="eyebrow">ТВОЙ ШАХМАТНЫЙ ПАРТНЁР</p><h2>Давай посмотрим вместе.</h2></div><span class="live-dot"></span></div>
+      <p class="coach-description">Расскажи, что задумал. Обсудим угрозы, проверим вариант и найдём понятный план.</p>
+      <div class="suggestions"><button data-question="Дай небольшую подсказку к текущей позиции, пока без конкретного хода.">Подскажи идею <span>↗</span></button><button data-question="Какая сейчас главная угроза? Объясни коротко.">Что мне угрожает? <span>↗</span></button><button id="analysis">Посмотреть варианты <span>↗</span></button></div>
+      <div id="analysis-panel" class="analysis-panel" hidden></div>
+      <div id="chat" class="chat" role="log" aria-label="Разговор с Buddy"><div class="empty-chat"><span>✦</span><p>Не обязательно знать лучший ход.<br>Начни со своей идеи.</p></div></div>
+      <form id="chat-form"><label class="sr-only" for="question">Сообщение Buddy</label><textarea id="question" rows="1" maxlength="1600" placeholder="А если сыграть конём на f3?"></textarea><button id="send" type="submit" aria-label="Отправить вопрос">↑</button></form>
+      <p class="small-note">Партия и разговор сохраняются между подключениями.</p>
+    </aside>
+    <section class="voice-dock" aria-label="Голосовой разговор">
+      <div class="voice-label"><span id="voice-orb" class="voice-orb"><i></i><i></i><i></i><i></i><i></i></span><div><strong id="voice-title">Поговорим?</strong><small id="voice-status">Нажми и говори в своём темпе</small></div></div>
+      <button id="talk" class="talk"><span>Начать разговор</span></button>
+      <details id="voice-controls"><summary>Управление разговором <span aria-hidden="true">⌃</span></summary><div class="voice-options">
+        <button id="replay-audio" class="mute" hidden>Повторить ответ</button><button id="reset-audio" class="mute">Восстановить звук</button><button id="end-conversation" class="mute" hidden>Завершить разговор</button>
+        <label>Режим разговора<select id="voice-mode"><option value="realtime">Realtime</option><option value="baseline" selected>Базовый</option></select></label>
+        <label>Комментарии<select id="commentary-mode"><option value="quiet">По запросу</option><option value="brief" selected>Коротко</option><option value="learning">Разбираем вместе</option></select></label>
+        <small id="voice-route-note">Базовый: Astra и отдельная озвучка.</small>
+      </div></details>
+      <button id="mute" hidden aria-hidden="true" tabindex="-1">Микрофон</button>
+    </section>
+    <div id="caption" class="caption" aria-live="polite" hidden></div><button id="enable-audio" hidden>Включить звук</button><audio id="audio" autoplay playsinline></audio>
+  </main>
+  <div id="toast" class="toast" role="alert" hidden></div>
+  <dialog id="new-game"><form id="new-game-form"><p class="eyebrow">НАСТРОЙ СВОЮ ПАРТИЮ</p><h2>С кем сегодня играем?</h2><label>Стиль партнёра<select name="mode"><option value="human">По-человечески · Maia + Lichess</option><option value="chatgpt">ChatGPT · эксперимент</option><option value="engine">Stockfish · тренировочный</option></select></label><label>Ориентир сложности<select name="rating"><option>800</option><option>1000</option><option selected>1200</option><option>1400</option><option>1600</option><option>1800</option></select></label><p class="field-note">Это ориентир для подбора ходов, а не измеренный рейтинг. В режиме ChatGPT силу задаёт промпт. Уровни 800/1000 используют Stockfish; Maia — от 1200.</p><label>Твои фигуры<select name="color"><option value="w">Белые · первый ход за тобой</option><option value="b">Чёрные · начинает Buddy</option></select></label><div class="dialog-actions"><button type="button" id="cancel-game" class="quiet">Отмена</button><button class="primary" type="submit">Начать партию →</button></div><button type="button" id="logout" class="logout">Выйти на этом устройстве</button></form></dialog>
+  <dialog id="promotion"><h2>Превращение пешки</h2><div class="promotion-options"><button data-piece="q">♕<small>Ферзь</small></button><button data-piece="r">♖<small>Ладья</small></button><button data-piece="b">♗<small>Слон</small></button><button data-piece="n">♘<small>Конь</small></button></div></dialog>
+  <script type="module" src="/chess/app.js"></script>
+</body></html>
