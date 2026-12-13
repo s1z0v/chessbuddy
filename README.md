@@ -4,7 +4,24 @@
 
 ChessBuddy is a self-hosted chess sparring partner you can talk to. Start a practice game against the computer, say a move, or ask "Why did you play that?" and "What if I castle instead?" The coach sees the current board and can use Stockfish analysis to explain the position. Discussing a variation leaves the game board intact.
 
-![ChessBuddy mobile practice board with Stockfish analysis](docs/chessbuddy-mobile.png)
+## A conversation in the middlegame
+
+In this position from Paul Morphy’s Opera Game, say **“Castle queenside.”** After Black replies **12...Rd8**, ask **“What if I give up my rook for the knight on d7?”** You can talk through the capture before deciding whether to play it.
+
+| 1. Play by voice | 2. Explore a capture | 3. Ask Buddy why it works |
+| :---: | :---: | :---: |
+| [![White to move after 11...Nbd7, with the Start voice chat button](docs/chessbuddy-mobile.png)](docs/chessbuddy-mobile.png) | [![The rook on d1 is selected and the knight on d7 is a legal capture](docs/chessbuddy-move.png)](docs/chessbuddy-move.png) | [![Three Stockfish lines, an explanation of the pin on d7 and voice commentary controls](docs/chessbuddy-voice.png)](docs/chessbuddy-voice.png) |
+
+These screenshots use English labels and a sample conversation. Stockfish calculated the lines shown for the position after 12...Rd8.
+
+<details>
+<summary>See the board and conversation side by side on desktop</summary>
+
+![Desktop view of the position after 12...Rd8 with the rook selected, engine lines and Buddy’s explanation](docs/chessbuddy-desktop.png)
+
+</details>
+
+## What you can do
 
 - Play on a responsive board, take back a move, and export your game as PGN.
 - Use Stockfish or add Maia and Lichess Explorer for moves closer to human play.
