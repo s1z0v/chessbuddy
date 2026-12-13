@@ -25,14 +25,15 @@ export function createVoiceBroker({audio=new CodexAudio(),api=new ApiAudio(),con
     wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws,req));
   });
   wss.on('connection',(ws,req)=>{
+    const language=req.headers?.['x-chessbuddy-language']==='en'?'en':'ru';
     if(req.url==='/continuous'){
       const owned={ws};active=owned;
       continuousRelay(ws,audio,()=>{if(active===owned)active=null;},api.available?async error=>{
         if(ws.readyState!==1)return;
         ws.removeAllListeners('message');ws.removeAllListeners('close');ws.removeAllListeners('error');
         ws.send(JSON.stringify({type:'mode_fallback',mode:'baseline',auth:'api-fallback',reason:error?.message,message:'Realtime недоступен. Продолжаем через резервный API в базовом режиме. Повтори последнюю незавершённую фразу; партия и история сохранены.'}));
-        wss.emit('connection',ws,{url:'/audio',forceApi:true});
-      }:undefined);return;
+        wss.emit('connection',ws,{url:'/audio',forceApi:true,headers:req.headers});
+      }:undefined,language);return;
     }
     const c={ws,abort:new AbortController(),epoch:0,lastInput:Date.now(),bytes:0,at:Date.now(),listenEpoch:0};active=c;
     const send=v=>{if(!c.closed&&ws.readyState===1)ws.send(JSON.stringify(v));};
@@ -57,7 +58,7 @@ export function createVoiceBroker({audio=new CodexAudio(),api=new ApiAudio(),con
           const finished=new Promise((resolve,reject)=>{resolveDone=resolve;rejectDone=reject;});finished.catch(()=>{});
           const onAbort=()=>rejectDone(Error('Speech cancelled'));signal.addEventListener('abort',onAbort,{once:true});
           try{
-            speaker=await transport.connect({mode:'speak',signal,
+            speaker=await transport.connect({language,mode:'speak',signal,
               onAudio:s=>{if(!armed||!attemptLive||!current())return;samples+=s.length;if(samples>24000*60)return rejectDone(Error('Speech duration limit'));if(s.some(x=>Math.abs(x)>80)){lastSound=Date.now();heard=true;}if(ws.bufferedAmount>512000)return rejectDone(Error('Slow audio connection'));if(ws.readyState===1)ws.send(Buffer.from(s.buffer,s.byteOffset,s.byteLength));},
               onDone:text=>{if(armed&&attemptLive&&current()){doneAt=Date.now();if(text?.trim())spoken.push(text.trim());send({type:'spoken',id:v.id,text:spoken.join(' '),auth:transport.provider('speak')});}},
               onFailure:e=>rejectDone(e)
@@ -94,7 +95,7 @@ export function createVoiceBroker({audio=new CodexAudio(),api=new ApiAudio(),con
       const generation=++c.listenEpoch;
       try{
         const old=c.listener;c.listener=null;await old?.close();
-        const listener=await transport.connect({signal:c.abort.signal,
+        const listener=await transport.connect({language,signal:c.abort.signal,
           onEvent:({method,params})=>{if(generation===c.listenEpoch&&!c.closed&&(method==='transport/ready'||method==='transport/data'||method==='transport/session'))send({type:'transport_state',source:method,connectionState:params.connectionState,reason:JSON.stringify(params)});},
           onTranscript:turn=>{if(generation===c.listenEpoch&&!c.closed)send({type:'transcript',...turn});},
           onSpeechStart:()=>{if(generation===c.listenEpoch&&!c.closed)send({type:'speech_started'});},

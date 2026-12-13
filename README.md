@@ -2,6 +2,8 @@
 
 **Play a move. Ask why. Keep playing.**
 
+**English / Русский**. Choose **EN** or **RU** in the header before signing in or during a game. ChessBuddy remembers your choice on this device. It initially uses Russian for a Russian browser and English otherwise. Switching languages reconnects an active voice chat and keeps the board and past messages intact.
+
 ChessBuddy is a self-hosted chess sparring partner you can talk to. Start a practice game against the computer, say a move, or ask "Why did you play that?" and "What if I castle instead?" The coach sees the current board and can use Stockfish analysis to explain the position. Discussing a variation leaves the game board intact.
 
 ## A conversation in the middlegame
@@ -28,7 +30,7 @@ These screenshots use English labels and a sample conversation. Stockfish calcul
 - Use Stockfish or add Maia and Lichess Explorer for moves closer to human play.
 - Ask questions by voice or text when a coaching provider is configured. The server validates moves against the game state before applying them.
 
-This is an early, primarily Russian-language prototype for private games against the computer. Walking and treadmill sessions are ideas to test. Phone lock, Bluetooth controls, and reliable recognition during exercise have yet to be validated.
+This is an early prototype for private games against the computer. Walking and treadmill sessions are ideas to test. Phone lock, Bluetooth controls, and reliable recognition during exercise have yet to be validated.
 
 ## Run locally
 

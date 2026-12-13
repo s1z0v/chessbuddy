@@ -32,7 +32,7 @@ export function createApp({store=new Store(process.env.DB_PATH||'data/chessbuddy
       const url=new URL(req.url,'http://localhost'),path=url.pathname;
       if(path==='/healthz')return send(200,{ok:true,version:'0.1.0'});
       if(!path.startsWith('/chess/'))return send(404,{error:'Not found'});
-      if(req.method==='GET'&&['/chess/','/chess/app.js','/chess/voice-pcm.js','/chess/audio-worklet.js','/chess/style.css','/chess/manifest.webmanifest','/chess/icon.svg'].includes(path)){
+      if(req.method==='GET'&&['/chess/','/chess/app.js','/chess/i18n.js','/chess/voice-pcm.js','/chess/audio-worklet.js','/chess/style.css','/chess/manifest.webmanifest','/chess/icon.svg'].includes(path)){
         const file=path==='/chess/'?'index.html':path.split('/').pop();const mime=file.endsWith('.html')?'text/html':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.svg')?'image/svg+xml':'application/manifest+json';res.setHeader('Content-Type',mime+'; charset=utf-8');return res.end(readFileSync(resolve(publicDir,file)));
       }
       if(!['GET','POST'].includes(req.method))throw new AppError('Method not allowed',405);
@@ -67,11 +67,11 @@ export function createApp({store=new Store(process.env.DB_PATH||'data/chessbuddy
       if(action==='opponent')return send(200,await games.opponent(id,device.owner,b.revision));
       if(action==='undo')return send(200,await games.undo(id,device.owner,b.revision));
       if(action==='analysis'){rate('analysis:'+device.hash,15);return send(200,await games.analyze(id,device.owner,{request:trace.request}));}
-      if(action==='chat'){rate('chat:'+device.hash,15);const abort=new AbortController();res.once('close',()=>{if(!res.writableEnded)abort.abort();});return send(200,await games.conversation.turn(id,device.owner,b.text,{signal:abort.signal,id:trace.request}));}
+      if(action==='chat'){rate('chat:'+device.hash,15);const abort=new AbortController();res.once('close',()=>{if(!res.writableEnded)abort.abort();});return send(200,await games.conversation.turn(id,device.owner,b.text,{language:b.language==='en'?'en':'ru',signal:abort.signal,id:trace.request}));}
       if(action==='settings'){if(b.voiceMode!==undefined)await voice.stop(device.hash);return send(200,games.settings(id,device.owner,b));}
       if(action==='voice-reset'){await voice.reset(id,device.owner);return send(200,{ok:true});}
       if(action==='voice-replay'){voice.replay(device.hash);return send(200,{ok:true});}
-      if(action==='voice')return send(200,await voice.start(id,device.owner,device.hash));
+      if(action==='voice')return send(200,await voice.start(id,device.owner,device.hash,b.language==='en'?'en':'ru'));
       if(action==='voice-stop'){await voice.stop(device.hash);return send(200,{ok:true});}
       if(action==='voice-ping')return send(200,voice.ping(device.hash));
       throw new AppError('Not found',404);
